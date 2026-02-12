@@ -374,23 +374,178 @@
 # birds = [Bird(), Crow(), Owl()]
 
 # for bird in birds:
-#     print(bird.make_sound())
+#     print(bird.make_sound()
 
-class printer:
-    def print_doc(self):
-        print("Печатает документ")
+# class Printer:
+#     def print_doc(self):
+#         print("Печатает документ")
 
-class scanner:
-    def print_doc(self):
-        print("Печатает скан")
+# class Printer:
+#     def print_doc(self):
+#         print("Печатает документ")
+
+# class Scanner:
+#     def print_doc(self):
+#         print("Печатает скан")
 
 
-def office_device(device):
-    device.print_doc()
+# def office_device(device):
+#     device.print_doc()
 
 
-printer = printer()
-scanner = scanner()
+# printer = Printer()
+# scanner = Scanner()
 
-office_device(printer)
-office_device(scanner)
+# office_device(printer)
+# office_device(scanner)
+
+
+#----11-НОЯБРЯ----
+
+# class CoffeeMashine:
+#     def make_coffee(self):
+#         self.boil_water()
+#         self.__brew_coffee()
+#         self.__pour_into_cup()
+#         print("кофе готов!")
+
+#     def __boil_water(self):
+#         print("Кипятим воду...")
+
+#     def __brew_coffee(self):
+#         print("Завариваем кофе...")
+
+#     def __pour_into_cup(self):
+#         print("Наливаем кофе")
+
+
+# machine = CoffeeMashine()
+# machine.make_coffee()
+
+
+# from abc import ABC, abstractmethod
+
+# class Shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         pass 
+
+#     @abstractmethod
+#     def perimeter(self):
+#         pass
+
+# class Restangle(Shape):
+#     def __init(self, a, b):
+#         self.a = a
+#         self.b = b
+
+#     def area(self):
+#         return self.a * self.b
+
+#     def perimeter(self):
+#         return 2 * (self.a + self.b)
+
+# class Circle(Shape):
+#     def init(self, r):
+#         self.r = r
+
+#     def area(self):
+#         return 3.14 * self.r **2
+
+#     def perimeter(self):
+#         return 2 * 3.14 * self.r
+
+# shapes = [Restangle(3,4), Circle(5)]
+
+# for s in shapes:
+#     print(f"Площадь: {s.area()} , Периметр: {s.perimeter()}")
+
+
+
+# class Printable(ABC):
+#     @abstractmethod
+#     def print_info(self):
+#         pass
+
+
+# class Book(Printable):
+#     def init(self, title):
+#         self.title = title
+
+#     def print_info(self):
+#         print(f"Книга; {self.title}")
+
+# class Magazine(Printable):
+#     def init(self, title):
+#         self.title = title
+
+#     def print_info(self):
+#         print(f"Журнал : {self.title}")
+
+# items = [Book("1898"), Magazine("Forbes")]
+
+# for item in items:
+#     item.print_info()
+
+# ----ЗАДАНИЕ----
+
+# from abc import ABC, abstractmethod
+
+# class Payment(ABC):
+#     @abstractmethod
+#     def pay(self, amount):
+#         pass
+
+# class CardPayment(Payment):
+#     def pay(self, amount):
+#         print(f"Оплата картой на сумму {amount}")
+
+# class CashPayment(Payment):
+#     def pay(self, amount):
+#         print(f"Оплата наличными на сумму {amount}")
+
+# class CryptoPayment(Payment):
+#     def pay(self, amount):
+#         print(f"Оплата криптовалютой на сумму {amount}")
+
+# payments = [
+#     CardPayment(),
+#     CashPayment(),
+#     CryptoPayment()
+#                     ]
+# for payment in payments:
+#     payment.pay(1500)
+
+from abc import ABC, abstractmethod
+
+class Device(ABC):
+    @abstractmethod
+    def turn_on(self):
+        pass
+
+    @abstractmethod
+    def turn_off(self):
+        pass
+
+class TV(Device):
+    def turn_on(self):
+        print("Телевизор включен.")
+    def turn_off(self):
+        print("Телевизор выключен.")
+
+class Phone(Device):
+    def turn_on(self):
+        print("Телефон включен.")
+    def turn_off(self):
+        print("Телефон выключен.")
+
+class Laptop(Device):
+    def turn_on(self):
+        print("Ноутбук включен.")
+    def turn_off(self):
+        print("Ноутбук выключен.")
+
+devices = [TV(), Phone(), Laptop()]
+
+for device in devices:
+    device.turn_on()
